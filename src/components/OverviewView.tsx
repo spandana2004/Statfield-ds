@@ -72,7 +72,7 @@ export function OverviewView({
               Master data science interviews with precision.
             </h1>
             <p className="text-base leading-relaxed text-[#4b5563] dark:text-[#94a3b8] max-w-[56ch] mb-8">
-              A synthesized interactive study atlas built from the expanded Data Science Interview Cheat Sheet and canonical ML texts—combining full topic notes, live math visualizers, spaced-repetition flashcards, and daily quizzes.
+              An interactive study atlas combining plain-English guides, worked examples, formulas, live math visualizers, spaced-repetition flashcards, and daily quizzes across core data science and ML concepts.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -172,7 +172,7 @@ export function OverviewView({
               Curriculum Chapters
             </h2>
             <p className="text-sm text-[#596273] dark:text-[#94a3b8] mt-1.5">
-              Chapters 01–05 follow the expanded cheat sheet; 06–07 add statistics, Transformers, and MLOps depth.
+              Chapters 01–05 cover core ML foundations through deep learning; 06–07 add statistics, Transformers, and MLOps.
             </p>
           </div>
           <button

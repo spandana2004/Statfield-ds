@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Copy,
+  ExternalLink,
   HelpCircle,
   Layers,
 } from 'lucide-react';
@@ -148,16 +149,8 @@ export function TopicReaderView({
           {topic.shortSummary}
         </p>
 
-        {/* Key Takeaway surface (subtle all-around border, no thick left bar) */}
-        <div className="rounded-xl bg-[#eef4f9] dark:bg-[#112035] border border-[#cfe0f0] dark:border-[#1e3552] p-5">
-          <div className="text-xs font-semibold text-[#0369a1] dark:text-[#38bdf8] mb-1">Key interview takeaway</div>
-          <p className="text-sm sm:text-[15px] leading-relaxed text-[#1e293b] dark:text-[#e2e8f0]">
-            {topic.keyTakeaway}
-          </p>
-        </div>
-
         {/* Practice Actions Bar */}
-        <div className="flex flex-wrap items-center gap-3 mt-6">
+        <div className="flex flex-wrap items-center gap-3">
           {cardsCount > 0 && (
             <button
               type="button"
@@ -183,6 +176,55 @@ export function TopicReaderView({
 
       {/* Main Content */}
       <article className="space-y-10">
+        {/* Plain-English Overview first so readers grasp intuition before math */}
+        <section className="space-y-6">
+          <div className="space-y-3">
+            <h2 className="font-display text-2xl font-semibold text-[#111827] dark:text-[#f8fafc] tracking-tight">
+              The big idea in plain English
+            </h2>
+            <p className="text-[15.5px] leading-[1.78] text-[#273142] dark:text-[#dbe3ee] max-w-[70ch]">
+              {topic.plainEnglishIntro}
+            </p>
+          </div>
+
+          {/* Everyday Analogy + Worked Example */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+            <div className="rounded-xl bg-[#f1f5f9] dark:bg-[#111d30] border border-[#dce3ec] dark:border-[#1f3048] p-5 space-y-2">
+              <div className="text-xs font-semibold text-[#0369a1] dark:text-[#38bdf8]">
+                Everyday analogy · {topic.realWorldAnalogy.title}
+              </div>
+              <p className="text-sm leading-[1.68] text-[#334155] dark:text-[#cbd5e1]">
+                {topic.realWorldAnalogy.body}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-white dark:bg-[#111827] border border-[#e2e6ec] dark:border-[#1f2d42] p-5 space-y-2.5">
+              <div className="text-xs font-semibold text-[#047857] dark:text-[#34d399]">
+                Worked example
+              </div>
+              <p className="text-xs font-medium text-[#111827] dark:text-[#f1f5f9]">
+                {topic.workedExample.scenario}
+              </p>
+              <ol className="space-y-1.5 pl-4 list-decimal text-xs leading-relaxed text-[#4b5563] dark:text-[#cbd5e1]">
+                {topic.workedExample.walkthrough.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          {/* Key Takeaway surface */}
+          <div className="rounded-xl bg-[#eef4f9] dark:bg-[#112035] border border-[#cfe0f0] dark:border-[#1e3552] p-5">
+            <div className="text-xs font-semibold text-[#0369a1] dark:text-[#38bdf8] mb-1">
+              Key interview takeaway
+            </div>
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#1e293b] dark:text-[#e2e8f0]">
+              {topic.keyTakeaway}
+            </p>
+          </div>
+        </section>
+
+        {/* Detailed Technical Sections */}
         {topic.sections.map((section, sIdx) => (
           <section key={section.heading} className="space-y-4">
             <h2 className="font-display text-2xl font-semibold text-[#111827] dark:text-[#f8fafc] tracking-tight">
@@ -322,6 +364,56 @@ export function TopicReaderView({
           </div>
         </section>
 
+        {/* Crisp Web Reading Links & Sources */}
+        <section className="pt-6 border-t border-[#e2e6ec] dark:border-[#1f2d42] space-y-4">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-[#111827] dark:text-[#f8fafc]">
+              Crisp web guides &amp; further reading
+            </h2>
+            <p className="text-xs text-[#596273] dark:text-[#94a3b8] mt-1">
+              Trusted external articles, interactive visuals, and official documentation worth bookmarking.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#e2e6ec] dark:border-[#1f2d42] bg-white dark:bg-[#111827] divide-y divide-[#e2e6ec] dark:divide-[#1f2d42] overflow-hidden">
+            {topic.sources.map((src, i) => (
+              <div key={i} className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-0.5 min-w-0">
+                  {src.url ? (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0369a1] dark:text-[#38bdf8] hover:underline underline-offset-4"
+                    >
+                      <span>{src.label}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  ) : (
+                    <div className="text-sm font-semibold text-[#111827] dark:text-[#f8fafc]">{src.label}</div>
+                  )}
+                  {(src.author || src.note) && (
+                    <p className="text-xs text-[#596273] dark:text-[#94a3b8]">
+                      {src.author && <span>{src.author}</span>}
+                      {src.author && src.note && <span aria-hidden="true" className="mx-1.5">·</span>}
+                      {src.note && <span>{src.note}</span>}
+                    </p>
+                  )}
+                </div>
+                {src.url && (
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-[#4b5563] dark:text-[#cbd5e1] hover:text-[#0369a1] dark:hover:text-[#38bdf8] whitespace-nowrap shrink-0"
+                  >
+                    Open guide
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Mastery Control + Personal Notes */}
         <section className="pt-8 border-t border-[#e2e6ec] dark:border-[#1f2d42] space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -385,19 +477,6 @@ export function TopicReaderView({
             </div>
           </div>
         </section>
-
-        {/* Source Attribution */}
-        <footer className="pt-6 border-t border-[#e2e6ec] dark:border-[#1f2d42]">
-          <div className="text-xs font-medium text-[#596273] dark:text-[#94a3b8] mb-2">Synthesized references</div>
-          <ul className="space-y-1 text-xs text-[#4b5563] dark:text-[#94a3b8]">
-            {topic.sources.map((src, i) => (
-              <li key={i}>
-                {src.label}
-                {src.author ? ` — ${src.author}` : ''}
-              </li>
-            ))}
-          </ul>
-        </footer>
 
         {/* Previous / Next Navigation */}
         <nav className="pt-6 border-t border-[#e2e6ec] dark:border-[#1f2d42] grid grid-cols-1 sm:grid-cols-2 gap-4">

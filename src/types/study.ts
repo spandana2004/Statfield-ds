@@ -20,6 +20,8 @@ export type MasteryStatus = 'not_started' | 'reviewing' | 'mastered';
 export interface SourceRef {
   label: string;
   author?: string;
+  url?: string;
+  note?: string;
 }
 
 export interface ComparisonTable {
@@ -54,7 +56,7 @@ export interface Chapter {
   number: string;
   title: string;
   shortTitle: string;
-  edition: 'Core cheat sheet' | 'Companion module';
+  edition: 'Core module' | 'Companion module';
   description: string;
   image?: string;
 }
@@ -65,6 +67,15 @@ export interface Topic {
   order: number;
   title: string;
   shortSummary: string;
+  plainEnglishIntro: string;
+  realWorldAnalogy: {
+    title: string;
+    body: string;
+  };
+  workedExample: {
+    scenario: string;
+    walkthrough: string[];
+  };
   readMinutes: number;
   difficulty: 'Foundational' | 'Intermediate' | 'Advanced';
   interviewWeight: 'Essential' | 'High' | 'Targeted';

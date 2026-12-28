@@ -6,7 +6,7 @@ export const CHAPTERS: Chapter[] = [
     number: '01',
     title: 'Machine Learning Foundations',
     shortTitle: 'Foundations',
-    edition: 'Core cheat sheet',
+    edition: 'Core module',
     description:
       'Learning paradigms, error decomposition, the bias–variance trade-off, and controlling model complexity.',
     image: '/src/assets/images/visual_ml_curves_1798436239448.jpg',
@@ -16,7 +16,7 @@ export const CHAPTERS: Chapter[] = [
     number: '02',
     title: 'Data Understanding & Preparation',
     shortTitle: 'Data Prep',
-    edition: 'Core cheat sheet',
+    edition: 'Core module',
     description:
       'Exploratory diagnostics, scaling, categorical encoding, feature selection, missing values, outliers, and class imbalance.',
   },
@@ -25,7 +25,7 @@ export const CHAPTERS: Chapter[] = [
     number: '03',
     title: 'Classical Machine Learning',
     shortTitle: 'Classical ML',
-    edition: 'Core cheat sheet',
+    edition: 'Core module',
     description:
       'Linear and regularized regression, logistic and Naive Bayes classifiers, KNN, SVM, tree ensembles, clustering, and PCA/LDA.',
   },
@@ -34,7 +34,7 @@ export const CHAPTERS: Chapter[] = [
     number: '04',
     title: 'Model Evaluation & Metrics',
     shortTitle: 'Evaluation',
-    edition: 'Core cheat sheet',
+    edition: 'Core module',
     description:
       'Cross-validation design, confusion matrix metrics, ROC vs. PR curves, regression errors, loss functions, and tuning.',
   },
@@ -43,7 +43,7 @@ export const CHAPTERS: Chapter[] = [
     number: '05',
     title: 'Deep Learning & Interpretability',
     shortTitle: 'Deep Learning',
-    edition: 'Core cheat sheet',
+    edition: 'Core module',
     description:
       'MLP architecture, activation functions, backpropagation, adaptive optimizers, regularization, and SHAP/LIME explainability.',
     image: '/src/assets/images/visual_neural_lattice_1798436238615.jpg',

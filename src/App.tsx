@@ -232,7 +232,7 @@ function StatfieldApp() {
           <div>
             <span>Statfield Study Guide</span>
             <span aria-hidden="true" className="mx-2">·</span>
-            <span>Inspired by Thirupathi Thangavel’s expanded cheat sheet &amp; canonical ML references</span>
+            <span>Interactive data science &amp; machine learning interview curriculum</span>
           </div>
 
           <div className="flex items-center gap-5 shrink-0">

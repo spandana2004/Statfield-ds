@@ -34,8 +34,20 @@ interface QuizViewProps {
   onOpenTopic: (topicId: string) => void;
 }
 
+type DrillLength = 10 | 20 | 'all';
+
+function shuffleQuestions<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 interface ActiveSession {
   mode: 'daily' | 'chapter' | 'topic';
+  scopeId?: string;
   scopeLabel: string;
   questions: QuizQuestion[];
   currentIndex: number;
@@ -56,6 +68,7 @@ export function QuizView({
   const todayKey = getTodayDateKey();
   const dailyDoneToday = profile.lastDailyQuizDate === todayKey;
   const [session, setSession] = useState<ActiveSession | null>(null);
+  const [drillLength, setDrillLength] = useState<DrillLength>(10);
 
   const startDaily = () => {
     setSession({
@@ -69,17 +82,15 @@ export function QuizView({
     });
   };
 
-  const startChapter = (chapterId: ChapterId) => {
+  const startChapter = (chapterId: ChapterId, length: DrillLength = drillLength) => {
     const ch = CHAPTER_MAP[chapterId];
-    const pool = [...getQuestionsByChapter(chapterId)];
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
+    const pool = shuffleQuestions(getQuestionsByChapter(chapterId));
+    const questions = length === 'all' ? pool : pool.slice(0, length);
     setSession({
       mode: 'chapter',
+      scopeId: chapterId,
       scopeLabel: `${ch.number}. ${ch.shortTitle}`,
-      questions: pool.slice(0, 8),
+      questions,
       currentIndex: 0,
       selectedOption: null,
       answers: [],
@@ -87,15 +98,17 @@ export function QuizView({
     });
   };
 
-  const startTopic = (topicId: string) => {
+  const startTopic = (topicId: string, length: DrillLength = drillLength) => {
     const t = TOPIC_MAP[topicId];
     if (!t) return;
-    const pool = getQuestionsByTopic(topicId);
+    const pool = shuffleQuestions(getQuestionsByTopic(topicId));
     if (pool.length === 0) return;
+    const questions = length === 'all' ? pool : pool.slice(0, length);
     setSession({
       mode: 'topic',
+      scopeId: topicId,
       scopeLabel: t.title,
-      questions: pool,
+      questions,
       currentIndex: 0,
       selectedOption: null,
       answers: [],
@@ -105,12 +118,13 @@ export function QuizView({
 
   useEffect(() => {
     if (initialTopicId) {
-      startTopic(initialTopicId);
+      startTopic(initialTopicId, drillLength);
       onClearAutoStart();
     } else if (autoStartDaily) {
       startDaily();
       onClearAutoStart();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStartDaily, initialTopicId, onClearAutoStart]);
 
   const submitAnswer = (optionIdx: number) => {
@@ -338,11 +352,19 @@ export function QuizView({
             </button>
             <button
               type="button"
-              onClick={startDaily}
+              onClick={() => {
+                if (session.mode === 'topic' && session.scopeId) {
+                  startTopic(session.scopeId);
+                } else if (session.mode === 'chapter' && session.scopeId) {
+                  startChapter(session.scopeId as ChapterId);
+                } else {
+                  startDaily();
+                }
+              }}
               className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg border border-[#d1d7e0] dark:border-[#2a3950] text-[#111827] dark:text-[#f1f5f9] hover:bg-[#f1f4f8] dark:hover:bg-[#1a263b] transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Retake daily set
+              {session.mode === 'daily' ? 'Retake daily set' : 'Draw another set'}
             </button>
           </div>
         </div>
@@ -388,9 +410,31 @@ export function QuizView({
 
       {/* Chapter Drills */}
       <section className="space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-[#111827] dark:text-[#f8fafc]">
-          Focused Chapter Drills
-        </h2>
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <h2 className="font-display text-2xl font-semibold text-[#111827] dark:text-[#f8fafc]">
+            Focused Chapter Drills
+          </h2>
+          <div className="flex items-center gap-4 text-xs text-[#596273] dark:text-[#94a3b8]">
+            <span>Drill length:</span>
+            {([10, 20, 'all'] as const).map((len) => {
+              const active = drillLength === len;
+              return (
+                <button
+                  key={String(len)}
+                  type="button"
+                  onClick={() => setDrillLength(len)}
+                  className={`pb-0.5 border-b transition-colors tabular-nums ${
+                    active
+                      ? 'border-[#0369a1] dark:border-[#38bdf8] text-[#111827] dark:text-[#f8fafc] font-semibold'
+                      : 'border-transparent hover:text-[#111827] dark:hover:text-[#f8fafc]'
+                  }`}
+                >
+                  {len === 'all' ? 'All' : len}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {CHAPTERS.map((ch) => {
             const count = getQuestionsByChapter(ch.id).length;
@@ -410,7 +454,7 @@ export function QuizView({
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0369a1] dark:text-[#38bdf8]">
-                  Start drill <ArrowRight className="w-3.5 h-3.5" />
+                  Start {drillLength === 'all' ? `all ${count}` : `${Math.min(drillLength, count)}`} <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </button>
             );
