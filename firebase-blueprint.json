@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner study profile, streaks, and preferences owned exclusively by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name shown inside their workspace."
+        },
+        "streakCount": {
+          "type": "number",
+          "description": "Current consecutive daily quiz streak in days."
+        },
+        "bestStreak": {
+          "type": "number",
+          "description": "Longest recorded consecutive daily quiz streak."
+        },
+        "lastDailyQuizDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO local date key (YYYY-MM-DD) of the most recent completed daily quiz."
+        },
+        "totalQuizzesTaken": {
+          "type": "number",
+          "description": "Total completed quizzes across daily and topic modes."
+        },
+        "themePreference": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Preferred reading theme."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "timestamp",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "timestamp",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "streakCount",
+        "bestStreak",
+        "lastDailyQuizDate",
+        "totalQuizzesTaken",
+        "themePreference",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TopicProgress": {
+      "title": "TopicProgress",
+      "description": "Per-topic mastery state, quiz metrics, bookmarks, and personal study notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "reviewing", "mastered"]
+        },
+        "bookmarked": {
+          "type": "boolean"
+        },
+        "readComplete": {
+          "type": "boolean"
+        },
+        "bestQuizScore": {
+          "type": "number"
+        },
+        "attemptsCount": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "topicId",
+        "status",
+        "bookmarked",
+        "readComplete",
+        "bestQuizScore",
+        "attemptsCount",
+        "notes",
+        "updatedAt"
+      ]
+    },
+    "FlashcardState": {
+      "title": "FlashcardState",
+      "description": "SM-2 spaced repetition state for an individual flashcard.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cardId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "intervalDays": {
+          "type": "number"
+        },
+        "easeFactor": {
+          "type": "number"
+        },
+        "repetitions": {
+          "type": "number"
+        },
+        "nextReviewDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "lastRating": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "cardId",
+        "topicId",
+        "intervalDays",
+        "easeFactor",
+        "repetitions",
+        "nextReviewDate",
+        "lastRating",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable completed quiz record capturing score, mode, and weak topic IDs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["daily", "chapter", "topic"]
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "scopeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "score": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "weakTopicIds": {
+          "type": "array",
+          "description": "Up to 20 topic IDs missed during the quiz."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "mode",
+        "dateKey",
+        "scopeLabel",
+        "score",
+        "total",
+        "accuracy",
+        "weakTopicIds",
+        "completedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner study profile document."
+    },
+    "/users/{userId}/topicProgress/{topicId}": {
+      "schema": { "$ref": "#/entities/TopicProgress" },
+      "description": "Per-topic mastery status, bookmarks, best score, and notes."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardState" },
+      "description": "SM-2 spaced repetition state for each studied flashcard."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Immutable log of completed daily, chapter, and topic quizzes."
+    }
+  }
+}
