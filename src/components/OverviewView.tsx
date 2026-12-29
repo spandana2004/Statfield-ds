@@ -69,7 +69,7 @@ export function OverviewView({
               Expanded Interview Curriculum · 7 Chapters · {TOPICS.length} Deep Guides
             </p>
             <h1 className="font-display text-[clamp(2.35rem,4.2vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-[#111827] dark:text-[#f8fafc] text-balance mb-5">
-              Master data science interviews with precision.
+              Master data science with precision.
             </h1>
             <p className="text-base leading-relaxed text-[#4b5563] dark:text-[#94a3b8] max-w-[56ch] mb-8">
               An interactive study atlas combining plain-English guides, worked examples, formulas, live math visualizers, spaced-repetition flashcards, and daily quizzes across core data science and ML concepts.
